@@ -1,0 +1,7 @@
+PCK@0.1: 82.4%
+PCK@0.2: 94.6%
+PCK@0.3: 97.8%
+PCK@0.5: 99.5%
+Inference: 0.4 ms
+FPS: 2293.1
+Speed improvement: 30%
