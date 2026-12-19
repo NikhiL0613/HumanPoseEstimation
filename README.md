@@ -42,7 +42,8 @@ Measured by `python -m training.evaluate` (results in `results/evaluation_result
 git clone https://github.com/NikhiL0613/HumanPoseEstimation.git
 cd HumanPoseEstimation
 pip install -r requirements.txt
-streamlit run app/streamlit_app.py      # upload a photo
+python -m app.server                    # web page: open http://localhost:8600
+streamlit run app/streamlit_app.py      # upload a photo (Streamlit version)
 python -m inference.webcam_demo         # live webcam (q to quit)
 ```
 The trained weights are included (`weights/pose_model.pth`, best epoch saved in float16, 57 MB), so no training is needed to run the demos. COCO is only needed to train or evaluate.
