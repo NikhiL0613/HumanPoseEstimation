@@ -14,10 +14,10 @@ def main():
     print(f"Device: {device}")
 
     model = PoseEstimationModel(pretrained=False).to(device)
-    ckpt = torch.load(f"{config.CHECKPOINT_DIR}/best_model.pth", map_location=device, weights_only=False)
+    ckpt = torch.load(config.WEIGHTS_PATH, map_location=device, weights_only=True)
     model.load_state_dict(ckpt['model_state_dict'])
     model.eval()
-    print(f"Model loaded! PCK@0.5: {ckpt.get('pck_05', 'N/A')}%")
+    print(f"Model loaded (epoch {ckpt['epoch'] + 1}). Accuracy: see results/evaluation_results.json")
 
     transform = transforms.Compose([
         transforms.ToPILImage(),
@@ -59,10 +59,10 @@ def main():
                     cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 2)
         cv2.putText(result, f"Inference: {inference_time:.1f}ms", (10, 65),
                     cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 0), 2)
-        cv2.putText(result, "Human Pose Estimation | 99.5% Accuracy", (10, frame.shape[0] - 20),
+        cv2.putText(result, "Human Pose Estimation", (10, frame.shape[0] - 20),
                     cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 255), 2)
 
-        cv2.imshow("Human Pose Estimation - RTX 4070", result)
+        cv2.imshow("Human Pose Estimation", result)
 
         key = cv2.waitKey(1) & 0xFF
         if key == ord('q'):

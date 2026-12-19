@@ -10,8 +10,9 @@ from torchvision import transforms
 class COCOKeypointsDataset(Dataset):
     """Real COCO Keypoints dataset."""
 
-    def __init__(self, root_dir, split="train2017", image_size=(256, 192), augment=False):
+    def __init__(self, root_dir, split="train2017", image_size=(256, 192), augment=False, return_crop_size=False):
         self.root_dir = root_dir
+        self.return_crop_size = return_crop_size  # evaluation needs it to measure error in real pixels
         self.image_dir = os.path.join(root_dir, split)
         self.image_size = image_size
         self.augment = augment
@@ -92,6 +93,8 @@ class COCOKeypointsDataset(Dataset):
         keypoints_tensor = torch.FloatTensor(normalized_kps)
         visibility_tensor = torch.FloatTensor(visibility)
 
+        if self.return_crop_size:
+            return image_tensor, keypoints_tensor, visibility_tensor, torch.FloatTensor([orig_w, orig_h])
         return image_tensor, keypoints_tensor, visibility_tensor
 
 

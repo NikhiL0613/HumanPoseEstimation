@@ -1,0 +1,14 @@
+{
+  "pck_torso": {
+    "0.1": 53.1,
+    "0.2": 80.8,
+    "0.5": 96.3
+  },
+  "mean_pixel_error": 11.5,
+  "people": 5413,
+  "scored_joints": 55083,
+  "latency_ms": 10.26,
+  "fps": 97.5,
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "note": "COCO val2017 person crops (ground-truth boxes). Val set was also used to pick the best epoch."
+}

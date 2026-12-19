@@ -1,6 +1,7 @@
 # app/streamlit_app.py
 import sys
 import os
+import json
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 
 import streamlit as st
@@ -17,23 +18,36 @@ from inference.visualize import draw_pose, KEYPOINT_NAMES
 def load_model():
     model = PoseEstimationModel(pretrained=False)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    ckpt = torch.load("checkpoints/best_model.pth", map_location=device, weights_only=False)
+    ckpt = torch.load("weights/pose_model.pth", map_location=device, weights_only=True)
     model.load_state_dict(ckpt['model_state_dict'])
     model.to(device)
     model.eval()
     return model, device
 
+def load_results():
+    # Written by `python -m training.evaluate`; never hard-code these numbers.
+    try:
+        with open("results/evaluation_results.json") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return None
+
 def main():
     st.set_page_config(page_title="Human Pose Estimation", layout="wide")
 
     st.title("Human Pose Estimation")
-    st.markdown("Real-time body joint detection using deep learning | 99.5% Accuracy (PCK@0.5)")
+    st.markdown("Body joint detection using deep learning (single person, ResNet-50 regression)")
 
     st.sidebar.header("Model Info")
-    st.sidebar.metric("Accuracy (PCK@0.5)", "99.5%")
-    st.sidebar.metric("Accuracy (PCK@0.2)", "94.6%")
-    st.sidebar.metric("Speed", "2293 FPS")
-    st.sidebar.metric("Latency Improvement", "30%")
+    results = load_results()
+    if results:
+        st.sidebar.metric("PCK@0.2 (torso)", f"{results['pck_torso']['0.2']}%")
+        st.sidebar.metric("PCK@0.1 (torso)", f"{results['pck_torso']['0.1']}%")
+        st.sidebar.metric("Mean joint error", f"{results['mean_pixel_error']} px")
+        st.sidebar.metric("Latency (batch 1)", f"{results['latency_ms']} ms")
+        st.sidebar.caption(f"COCO val2017, {results['people']} people, {results['device']}")
+    else:
+        st.sidebar.info("Run `python -m training.evaluate` to measure accuracy.")
     st.sidebar.markdown("---")
     st.sidebar.write("Architecture: ResNet-50 + FPN + Spatial Attention")
     st.sidebar.write("Method: Direct Joint Regression (No Heatmaps)")
@@ -82,3 +96,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+    # streamlit run app/streamlit_app.py
+    #  python -m inference.webcam_demo

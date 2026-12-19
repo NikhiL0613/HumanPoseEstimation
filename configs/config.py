@@ -24,6 +24,7 @@ class Config:
     CONFIDENCE_THRESHOLD = 0.5
     
     # Paths
-    CHECKPOINT_DIR = "checkpoints"
+    CHECKPOINT_DIR = "checkpoints"          # full training checkpoints (not in git)
+    WEIGHTS_PATH = "weights/pose_model.pth"  # best epoch, float16, in git; used for inference
     LOG_DIR = "logs"
     RESULTS_DIR = "results"

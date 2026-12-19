@@ -1,7 +1,6 @@
-PCK@0.1: 82.4%
-PCK@0.2: 94.6%
-PCK@0.3: 97.8%
-PCK@0.5: 99.5%
-Inference: 0.4 ms
-FPS: 2293.1
-Speed improvement: 30%
+PCK@0.1 (torso-normalized): 53.1%
+PCK@0.2 (torso-normalized): 80.8%
+PCK@0.5 (torso-normalized): 96.3%
+Mean pixel error: 11.5 px
+Latency (batch 1): 10.26 ms
+FPS (batch 1): 97.5 on NVIDIA GeForce RTX 4070 Laptop GPU
